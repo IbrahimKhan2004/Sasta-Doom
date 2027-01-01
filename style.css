@@ -1,0 +1,82 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: "Comic Sans MS", "Comic Neue", cursive;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(-45deg, #ff006e, #8338ec, #3a86ff, #fb5607);
+  background-size: 400% 400%;
+  animation: bg 8s ease infinite;
+}
+
+.screen {
+  display: none;
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 20px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+.screen.active { display: flex; animation: pop .6s ease; }
+
+h1 { font-size: clamp(2rem, 8vw, 4rem); text-shadow: 3px 3px #000; }
+p { font-size: 1.3rem; }
+
+button {
+  font: inherit;
+  font-size: 1.2rem;
+  padding: 12px 28px;
+  border: 3px solid #000;
+  border-radius: 50px;
+  background: #ffea00;
+  box-shadow: 4px 4px #000;
+  cursor: pointer;
+}
+
+.meme {
+  width: min(360px, 100%);
+  padding: 20px;
+  background: #fff;
+  color: #000;
+  border: 4px solid #000;
+  border-radius: 12px;
+  transform: rotate(-2deg);
+  font-weight: bold;
+}
+
+.face { font-size: 6rem; display: inline-block; }
+.spin { animation: spin 1.5s linear infinite; }
+.bounce { animation: bounce .8s ease infinite; }
+.wobble { animation: wobble .6s ease-in-out infinite; }
+
+.heart {
+  font-size: min(60vw, 320px);
+  line-height: 1;
+  color: #ff0a54;
+  filter: drop-shadow(0 0 30px #fff);
+  animation: beat 1s ease infinite;
+}
+
+.choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+#yes { transition: transform .2s; }
+
+#floaters span {
+  position: fixed;
+  bottom: -60px;
+  font-size: 2rem;
+  pointer-events: none;
+  animation: float 5s linear forwards;
+}
+
+@keyframes bg { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes pop { from { transform: scale(0) rotate(180deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bounce { 50% { transform: translateY(-30px) scale(1.2); } }
+@keyframes wobble { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+@keyframes beat { 15%, 45% { transform: scale(1.15); } 30% { transform: scale(1); } }
+@keyframes float { to { transform: translateY(-120vh) rotate(720deg); } }
