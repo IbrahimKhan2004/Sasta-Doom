@@ -6,21 +6,8 @@ let current = 0;
 let size = 1;
 const excuses = ['Soch le bhai 🥲', 'Pakad ke dikha 😜', 'Dosti khatam? 💔', 'Galat button hai 🤡', 'Mummy ko bataun? 📞', 'Treat cancel 🍕'];
 
-let audio;
-
-// synthesized meme sounds: pitch slides from one frequency to another
-function beep(from, to, time = .25, delay = 0, type = 'square') {
-  audio ||= new AudioContext();
-  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + delay;
-  o.type = type;
-  o.frequency.setValueAtTime(from, t);
-  o.frequency.exponentialRampToValueAtTime(to, t + time);
-  g.gain.setValueAtTime(.15, t);
-  g.gain.exponentialRampToValueAtTime(.001, t + time);
-  o.connect(g).connect(audio.destination);
-  o.start(t);
-  o.stop(t + time);
-}
+// external sounds: Google Sound Library
+const play = name => new Audio(`https://actions.google.com/sounds/v1/cartoon/${name}.ogg`).play().catch(() => {});
 
 function say(text) {
   speechSynthesis.cancel();
@@ -49,7 +36,7 @@ function spawn() {
 function runAway(e) {
   e.preventDefault();
   no.textContent = excuses[Math.floor(Math.random() * excuses.length)];
-  beep(500, 80, .4, 0, 'sawtooth');
+  play('slide_whistle');
   say(no.textContent);
   document.body.animate({ translate: ['0', '-12px', '12px', '0'] }, 300);
   no.style.position = 'fixed';
@@ -66,9 +53,10 @@ no.addEventListener('click', runAway);
 yes.addEventListener('click', () => {
   next();
   no.style.display = 'none';
-  [523, 659, 784, 1047].forEach((f, i) => beep(f, f, .3, i * .15));
+  play('falling_whistle');
+  new Audio('https://commons.wikimedia.org/wiki/Special:FilePath/Frederic_Chopin_-_Nocturne_Eb_major_Opus_9,_number_2.ogg').play().catch(() => {});
   for (let i = 0; i < 80; i++) setTimeout(spawn, i * 60);
 });
 
 setInterval(spawn, 200);
-document.addEventListener('pointerdown', () => { beep(200, 900, .15, 0, 'sine'); for (let i = 0; i < 8; i++) spawn(); });
+document.addEventListener('pointerdown', () => { play('cartoon_boing'); for (let i = 0; i < 8; i++) spawn(); });
